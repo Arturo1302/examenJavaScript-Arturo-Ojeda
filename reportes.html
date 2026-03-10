@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="/./images/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/./images/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/./images/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/./images/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="/./images/favicon/site.webmanifest" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Cursos — Institución Educativa ABC</title>
+  <link rel="stylesheet" href="./Styles/Styles.css" />
+  <link rel="stylesheet" href="./Styles/StylesIndex.css" />
+</head>
+<body>
+
+  <!-- ── Navbar pública ────────────────────────────────── -->
+  
+  <header class="barraNav">
+    <div class="logoBarra">
+      <img src="../images/logo_blanco.png" alt="Logo" class="logo">
+    </div>
+    <nav class="menuStudent">
+      <a href="./pages/principal.html" class="nav-link">Panel</a>
+      <a href="./pages/Cursos.html" class="nav-link">Cursos</a>
+      <a href="./pages/Docentes.html" class="nav-link">Docentes</a>
+      <a href="./pages/administrativos.html" class="nav-link">Administrativos</a>
+      <a href="../reportes.html" class="nav-link">Reportes</a>
+    </nav>
+    <div class="navControls">
+      <button class="btnTheme" id="btnTheme" title="Cambiar tema">🌙</button>
+      <select class="selectIdioma" id="selectIdioma">
+        <option value="es">Español ▾</option>
+        <option value="en">English ▾</option>
+      </select>
+      <div class="userMenu">
+        <button class="userBtn" id="userBtn">
+          <div class="userAvatar">
+            <img src="../images/ImagenPerfil.png" alt="Usuario" id="fotoNavbar">
+          </div>
+          <span class="userName" id="nombreNavbar">Usuario</span>
+          <span class="arrow">▲</span>
+        </button>
+        <div class="dropdown" id="dropdown">
+          <a href="./perfil.html" class="dropItem">
+            <img src="../images/user.svg" class="dropIcon-img" alt="Mi perfil">
+            Mi perfil
+          </a>
+          <a href="#" class="dropItem">
+            <img src="../images/settings.svg" class="dropIcon-img" alt="Ajustes">
+            Ajustes
+          </a>
+          <div class="dropDivider"></div>
+          <a href="../index.html" class="dropItem logout">
+            <img src="../images/logout.svg" class="dropIcon-img" alt="Cerrar sesión">
+            Cerrar sesión
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ── Hero ──────────────────────────────────────────── -->
+  <section class="hero">
+    
+    <h1>Reporte de Cursos</h1>
+    
+    <div class="search-wrap">
+      <input type="text" id="busqueda" placeholder="🔍  Buscar curso " oninput="filtrar()" />
+      <select id="filtroArea" onchange="filtrar()">
+      </select>
+    </div>
+  </section>
+
+  <p class="resultado-info" id="infoResultados"></p>
+
+  <!-- ── Grid de cursos ────────────────────────────────── -->
+  <div class="grid-cursos" id="gridCursos"></div>
+
+  <!-- ── Modal detalle ─────────────────────────────────── -->
+  <div class="modal-overlay" id="modalOverlay" onclick="cerrarModal(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <p class="modal-codigo" id="mCodigo"></p>
+        <h2 class="modal-titulo" id="mNombre"></h2>
+        <button class="btn-cerrar" onclick="cerrarModalBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-docente-card" id="mDocenteCard"></div>
+        <p class="modal-desc" id="mDescripcion"></p>
+        <p class="modulos-titulo">Módulos del curso</p>
+        <div id="mModulos"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./Scripts/ScriptIndex.js"></script>
+</body>
+</html>
